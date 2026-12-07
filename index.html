@@ -529,6 +529,8 @@ function render(){
   document.getElementById("guides").innerHTML=GUIAS.map(function(x){
     var c=x.piezas?x.piezas.filter(function(i){return st(i)==="tengo"}).length+"/"+x.piezas.length:x.paletas.length;
     return '<button data-guide="'+x.id+'" aria-pressed="'+(x.id===ui.guide)+'" title="'+esc(x.titulo)+'">'+esc(x.corto)+'<small>'+c+'</small></button>'}).join("");
+  var on=document.querySelector('.guides [aria-pressed="true"]'),row=document.getElementById("guides");
+  if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.clientWidth/2+on.offsetWidth/2);
   var tabs=document.getElementById("tabs");tabs.hidden=pal;
   if(ui.tab!=="prendas"&&ui.tab!=="outfits"&&ui.tab!=="combinar")ui.tab="prendas";
   tabs.querySelectorAll("button").forEach(function(b){var on=b.dataset.tab===ui.tab;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
